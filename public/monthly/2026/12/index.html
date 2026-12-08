@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="13 noteworthy changes, organized by the source changelog sections.">
+  <title>December 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/">Daily digests</a></li><li><a href="/weekly/">Weekly digests</a></li><li><a href="/monthly/" aria-current="page">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Monthly digest</p>
+  <h1 class="post-title">December 2026</h1>
+  <p class="post-meta">13 noteworthy changes, organized by the source changelog sections.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/12/01/">Day</a><a href="/weekly/2026/W49/">Week</a><a href="/monthly/2026/12/" aria-current="page">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/monthly/2026/11/"><span aria-hidden="true">←</span><span>Previous month</span></a><span class="period-button next disabled" aria-disabled="true"><span aria-hidden="true">→</span><span>Next month</span></span></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>9 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W49/">W49</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/01/">Dec 1</a></div>
+  <div class="entry-copy">HHVM preserves the correct exit target when compiling nested <code>try</code>/<code>finally</code> blocks. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a5eb14c939289e6b4bfe65ea223533315bbaf35f" target="_blank" rel="noopener noreferrer">a5eb14c939</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W49/">W49</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/02/">Dec 2</a></div>
+  <div class="entry-copy">Hack CLI exit status still reports type errors when <code>--max-errors</code> limits the displayed diagnostics to warnings. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/286fec7d2a5b0f06ba8864fa57534185d0dd43f4" target="_blank" rel="noopener noreferrer">286fec7d2a</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W49/">W49</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/03/">Dec 3</a></div>
+  <div class="entry-copy">Hack corrects both directions of recursive bound checks for shape splats. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/507abc1229fcdbb5ff88936a1cee6d37e9ef4d93" target="_blank" rel="noopener noreferrer">507abc1229</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9577ae84ae7cb79fa9940b7ca071de2adef22431" target="_blank" rel="noopener noreferrer">9577ae84ae</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W49/">W49</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/03/">Dec 3</a></div>
+  <div class="entry-copy">Shape spreading preserves like types in the inferred result. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/e9017b424942bdae8af59518be6e4c92a5cbfc3c" target="_blank" rel="noopener noreferrer">e9017b4249</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W49/">W49</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/04/">Dec 4</a></div>
+  <div class="entry-copy"><code>ReflectionClass::loadFromClassname()</code> accepts a class pointer or a class name. It autoloads a named class when needed and reports an unknown name as a <code>ReflectionException</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b2091b6b36d9b8bab124a15bc7c18c063a4b00a1" target="_blank" rel="noopener noreferrer">b2091b6b36</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W49/">W49</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/04/">Dec 4</a></div>
+  <div class="entry-copy"><code>gmp_root()</code> and <code>gmp_rootrem()</code> preserve the full width of the root argument on this build. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d0b8f7843dbed6eeda0cd16eb2378743484dcd3e" target="_blank" rel="noopener noreferrer">d0b8f7843d</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W50/">W50</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/07/">Dec 7</a></div>
+  <div class="entry-copy">Hack now typechecks expressions such as <code>consume(value=await gen_value())</code>, completing the rollout of <code>await</code> in named arguments. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/f405dddac603de5c551a7bb1a637b23bad0b0ca3" target="_blank" rel="noopener noreferrer">f405dddac6</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W50/">W50</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/07/">Dec 7</a></div>
+  <div class="entry-copy">Hack warnings are shown by default. Existing explicit opt-outs are still supported. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/7e13c6967536d831472b3bf383f2ae74125a38f8" target="_blank" rel="noopener noreferrer">7e13c69675</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W50/">W50</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/07/">Dec 7</a></div>
+  <div class="entry-copy">The Docker images use the <code>26.12.07</code> tag. The runtime and Debian packages use the unpadded <code>26.12.7</code> version. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/8a4ed4c2bedd61f62ab1af6b44baee53cdd46a6a" target="_blank" rel="noopener noreferrer">8a4ed4c2be</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9d27876092a2e6fbb96f4d2d5c6a59e0346ba67e" target="_blank" rel="noopener noreferrer">9d27876092</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>4 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W49/">W49</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/01/">Dec 1</a></div>
+  <div class="entry-copy">HHVM removes the <code>Eval.EnableDecl</code> option along with the decl-directed bytecode path. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/48746fb733f70631984dfe5b1e12021d93159cea" target="_blank" rel="noopener noreferrer">48746fb733</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W49/">W49</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/04/">Dec 4</a></div>
+  <div class="entry-copy">APC no longer exposes its <code>AllowObject</code> promotion switch. The previously default-on promotion behavior is now unconditional. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/88e79b72eba034f89f6da8d6b81d433fd7e35c57" target="_blank" rel="noopener noreferrer">88e79b72eb</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W50/">W50</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/07/">Dec 7</a></div>
+  <div class="entry-copy">HHVM retires the opt-in <code>Eval.SynchronizeClassLoading</code> setting and uses the previous default class-loading behavior. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/89640f799b50a6906a3d9cd4fdadf59aa61ca312" target="_blank" rel="noopener noreferrer">89640f799b</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W50/">W50</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/07/">Dec 7</a></div>
+  <div class="entry-copy">Hack always rejects memoized functions whose return type uses an erased generic in a non-covariant position. The <code>ban_memoize_erased_generic_return</code> opt-out has been removed. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/ed974e8eba75ed52ea1e4967a03c439b7facd48d" target="_blank" rel="noopener noreferrer">ed974e8eba</a></div>
+</li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

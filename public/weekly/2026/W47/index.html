@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4 noteworthy changes, organized by the source changelog sections.">
+  <title>Week 47: Nov 16–Nov 22, 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/">Daily digests</a></li><li><a href="/weekly/" aria-current="page">Weekly digests</a></li><li><a href="/monthly/">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Weekly digest</p>
+  <h1 class="post-title">Week 47: Nov 16–Nov 22, 2026</h1>
+  <p class="post-meta">4 noteworthy changes, organized by the source changelog sections.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/11/18/">Day</a><a href="/weekly/2026/W47/" aria-current="page">Week</a><a href="/monthly/2026/11/">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W46/"><span aria-hidden="true">←</span><span>Previous week</span></a><a class="period-button next" rel="next" href="/weekly/2026/W48/"><span aria-hidden="true">→</span><span>Next week</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>3 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/11/18/">Wed, Nov 18</a></div>
+  <div class="entry-copy">The runtime resolves nested type constants through aliases to XHP classes and traits consistently in repo and sandbox modes. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/6c2b2cd4d70e87f3d8499ed44194eb1f1c6aeec6" target="_blank" rel="noopener noreferrer">6c2b2cd4d7</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/11/19/">Thu, Nov 19</a></div>
+  <div class="entry-copy">Profile-guided JIT recompilation preserves omitted named argument defaults when positional defaults are also pending, for both functions and constructors. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9b0a735951a092a610ef4c22a61f4831e1c9da90" target="_blank" rel="noopener noreferrer">9b0a735951</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/11/20/">Fri, Nov 20</a></div>
+  <div class="entry-copy">Removed the <code>typed_open_shapes</code> option after its earlier default-on rollout. Typed open shapes now behave the same regardless of that setting. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/4db8fcb397f887f023f17723225b7874eb359253" target="_blank" rel="noopener noreferrer">4db8fcb397</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>1 change</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/11/20/">Fri, Nov 20</a></div>
+  <div class="entry-copy">The typechecker rejects unsupported unions inside reified type arguments, including unions introduced by overlapping shape splats. Reified shape splats require operands whose keys are provably disjoint. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/1824f3179c51bf56aad53e23dae33fbea8a9bdff" target="_blank" rel="noopener noreferrer">1824f3179c</a></div>
+</li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="19 noteworthy changes, organized by the source changelog sections.">
+  <title>October 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/">Daily digests</a></li><li><a href="/weekly/">Weekly digests</a></li><li><a href="/monthly/" aria-current="page">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Monthly digest</p>
+  <h1 class="post-title">October 2026</h1>
+  <p class="post-meta">19 noteworthy changes, organized by the source changelog sections.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/10/01/">Day</a><a href="/weekly/2026/W40/">Week</a><a href="/monthly/2026/10/" aria-current="page">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/monthly/2026/09/"><span aria-hidden="true">←</span><span>Previous month</span></a><a class="period-button next" rel="next" href="/monthly/2026/11/"><span aria-hidden="true">→</span><span>Next month</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>10 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W40/">W40</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/01/">Oct 1</a></div>
+  <div class="entry-copy">The typechecker supports <code>&lt;&lt;__DisjointShapeSplat&gt;&gt;</code> on aliases and newtypes that use experimental type-level shape splats. It reports overlapping operands when it cannot prove that their keys are disjoint. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0f2253d408e2b60f1caf272979d439267e1093ba" target="_blank" rel="noopener noreferrer">0f2253d408</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W41/">W41</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/05/">Oct 5</a></div>
+  <div class="entry-copy">The typechecker reports unsupported cyclic shape-splat bounds with a dedicated diagnostic that shows how the bounds depend on one another. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/c64767e506ebfa2951e08c466352e7178db50716" target="_blank" rel="noopener noreferrer">c64767e506</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W41/">W41</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/09/">Oct 9</a></div>
+  <div class="entry-copy">The OSS CMake build includes the blobkv Hack declarations in systemlib, fixing a link failure when building HHVM from source. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/7e547677d861e23a6637c367e43e34be9fc1f2ed" target="_blank" rel="noopener noreferrer">7e547677d8</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W41/">W41</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/11/">Oct 11</a></div>
+  <div class="entry-copy"><code>class&lt;T&gt;</code> hints no longer require a file-level opt-in for <code>class_type</code>. Existing opt-ins are still accepted. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/7788d565baa90648c8727ec0c8fc1e6644ab67bd" target="_blank" rel="noopener noreferrer">7788d565ba</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W42/">W42</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/13/">Oct 13</a></div>
+  <div class="entry-copy">The JIT preserves class pointers passed to an inherited soft string constraint even when class-to-string notices are disabled. The fix also covers union constraints. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/edcd0502c9a925c85f9f207c3d555b0ad31d2331" target="_blank" rel="noopener noreferrer">edcd0502c9</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W42/">W42</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/14/">Oct 14</a></div>
+  <div class="entry-copy">Fetching an APC object whose property conversion throws now cleans up the partially initialized object safely. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/adaf4188930d53112629000886af7f9968835bab" target="_blank" rel="noopener noreferrer">adaf418893</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W43/">W43</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/20/">Oct 20</a></div>
+  <div class="entry-copy">Hover and signature display match enum labels to the correct parameters when named arguments appear in a different order from their declarations. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9b716227a8c72656c30b4103c7040f341af56141" target="_blank" rel="noopener noreferrer">9b716227a8</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W43/">W43</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/23/">Oct 23</a></div>
+  <div class="entry-copy">Hack accepts integer-like string keys such as <code>&#x27;42&#x27;</code> in shape types and literals without <code>allow_intish_shape_keys</code>. The rollout option has been removed. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/e7e14be5fa98f07c4b0f4451cf09c023aaf7b6f8" target="_blank" rel="noopener noreferrer">e7e14be5fa</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W44/">W44</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/27/">Oct 27</a></div>
+  <div class="entry-copy">Fixed memory leaks in reflection. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2c4ca8dbaae6a37609a7d7db6941174fc4008683" target="_blank" rel="noopener noreferrer">2c4ca8dbaa</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W44/">W44</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/30/">Oct 30</a></div>
+  <div class="entry-copy">Reflection type text and symbol signatures preserve shape splat operands and open tails. This retains fields and references that were previously omitted from the displayed signatures. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/6bee961e61c4b2482316be54332788fc3eb9ecca" target="_blank" rel="noopener noreferrer">6bee961e61</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/63714129bd102aa7e3a7f6932a967ff11854c244" target="_blank" rel="noopener noreferrer">63714129bd</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>6 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W40/">W40</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/02/">Oct 2</a></div>
+  <div class="entry-copy">Package boundary violations in <code>as</code> expressions always produce errors. The <code>package_allow_as_expression_violations</code> override has been removed. This change leaves <code>is</code> and <code>?as</code> behavior unchanged. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/36dee66d90a57504084fabbb64e70754a5a044ea" target="_blank" rel="noopener noreferrer">36dee66d90</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W41/">W41</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/05/">Oct 5</a></div>
+  <div class="entry-copy">HHVM enforces package deployment check policy at runtime. Checking a declared package that disallows deployment checks now throws <code>InvalidOperationException</code>, including when the check reaches <code>HH\package_exists()</code> through a dynamic call. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/ac5ec909b73aaf42e3ec67cb7780b8077911d6bf" target="_blank" rel="noopener noreferrer">ac5ec909b7</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W41/">W41</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/07/">Oct 7</a></div>
+  <div class="entry-copy">HHVM has removed the unused <code>Repo.Local.Mode</code> and <code>Repo.Central.Mode</code> settings. Remove them from configurations and command lines. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/632992307fe4dc556c7d2f4d321df4d4934e6370" target="_blank" rel="noopener noreferrer">632992307f</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W42/">W42</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/14/">Oct 14</a></div>
+  <div class="entry-copy">A trait can no longer use <code>self::CONST</code> as a shape key. Qualify the constant with the class, trait, or interface that declares it so the key has a stable meaning. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/bf1983423257d55e78b0229ee3491423f61f329e" target="_blank" rel="noopener noreferrer">bf19834232</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W43/">W43</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/23/">Oct 23</a></div>
+  <div class="entry-copy">Shape keys cannot use class or enum pointer types, including <code>class_or_classname</code>. String-based class and enum name types remain valid. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/109f6bd9b078af4ba630f43876d005bd63b1bda0" target="_blank" rel="noopener noreferrer">109f6bd9b0</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W44/">W44</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/27/">Oct 27</a></div>
+  <div class="entry-copy">Hack saved states must include both their <code>.err</code> and <code>.warn</code> files. Regenerate older or incomplete states that lack those files. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/5a4f85beae92eb4560b8794f4325db38ce1f14dd" target="_blank" rel="noopener noreferrer">5a4f85beae</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Future Changes</h2><span>3 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W41/">W41</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/05/">Oct 5</a></div>
+  <div class="entry-copy">Experimental shape literals can spread other shapes with <code>...$shape</code> under <code>shape_splat_expression</code>. Operands are evaluated in source order and the rightmost value wins for an overlapping field. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/90f03f1da712de84f7a1b476232555349763f7f7" target="_blank" rel="noopener noreferrer">90f03f1da7</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a1db27437688fa98802a351ea0e951eebed5afc2" target="_blank" rel="noopener noreferrer">a1db274376</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b427f36c6e7c4f20b30b4c5a19c8849417e292a7" target="_blank" rel="noopener noreferrer">b427f36c6e</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W43/">W43</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/20/">Oct 20</a></div>
+  <div class="entry-copy">The opt-in <code>named_parameters_meth_caller</code> flag lets the typechecker validate names and types for calls through <code>HH\meth_caller</code>. This change is on the typechecker side. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/bfe08fb0d54337d69f58cb60cbc972f2ad9ad308" target="_blank" rel="noopener noreferrer">bfe08fb0d5</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W44/">W44</a><span aria-hidden="true"> · </span><a href="/daily/2026/10/26/">Oct 26</a></div>
+  <div class="entry-copy">HHVM supports the experimental trailing named variadic parameter. It accepts otherwise unmatched named arguments, evaluates their expressions, and discards their values. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9212b0eb7869966ba8de51ca758c7d1751d8a62b" target="_blank" rel="noopener noreferrer">9212b0eb78</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/344b3c29bd470273af60f1d48f1809a42e993ee7" target="_blank" rel="noopener noreferrer">344b3c29bd</a></div>
+</li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

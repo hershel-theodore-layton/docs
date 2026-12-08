@@ -33,7 +33,7 @@
   <p class="post-meta">57 noteworthy changes, organized by the source changelog sections.</p>
   
   <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/09/01/">Day</a><a href="/weekly/2026/W36/">Week</a><a href="/monthly/2026/09/" aria-current="page">Month</a></nav>
-  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/monthly/2026/08/"><span aria-hidden="true">←</span><span>Previous month</span></a><span class="period-button next disabled" aria-disabled="true"><span aria-hidden="true">→</span><span>Next month</span></span></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/monthly/2026/08/"><span aria-hidden="true">←</span><span>Previous month</span></a><a class="period-button next" rel="next" href="/monthly/2026/10/"><span aria-hidden="true">→</span><span>Next month</span></a></nav>
 </header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>20 changes</span></header><ul><li class="change-entry">
   <div class="entry-meta"><a href="/weekly/2026/W36/">W36</a><span aria-hidden="true"> · </span><a href="/daily/2026/09/01/">Sep 1</a></div>
   <div class="entry-copy">HHVM avoids a crash when an external-thread task result invokes <code>HH\Asio\join()</code> on that same task during deserialization, such as from <code>__wakeup()</code>. A task already being processed cannot be re-entered or cancelled as though it were still waiting. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/fe5bf06c3c69b5ace8e256baca8dfedd96f28576" target="_blank" rel="noopener noreferrer">fe5bf06c3c</a></div>

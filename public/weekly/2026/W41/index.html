@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="6 noteworthy changes, organized by the source changelog sections.">
+  <title>Week 41: Oct 5–Oct 11, 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/">Daily digests</a></li><li><a href="/weekly/" aria-current="page">Weekly digests</a></li><li><a href="/monthly/">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Weekly digest</p>
+  <h1 class="post-title">Week 41: Oct 5–Oct 11, 2026</h1>
+  <p class="post-meta">6 noteworthy changes, organized by the source changelog sections.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/10/05/">Day</a><a href="/weekly/2026/W41/" aria-current="page">Week</a><a href="/monthly/2026/10/">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W40/"><span aria-hidden="true">←</span><span>Previous week</span></a><a class="period-button next" rel="next" href="/weekly/2026/W42/"><span aria-hidden="true">→</span><span>Next week</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>3 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/05/">Mon, Oct 5</a></div>
+  <div class="entry-copy">The typechecker reports unsupported cyclic shape-splat bounds with a dedicated diagnostic that shows how the bounds depend on one another. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/c64767e506ebfa2951e08c466352e7178db50716" target="_blank" rel="noopener noreferrer">c64767e506</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/09/">Fri, Oct 9</a></div>
+  <div class="entry-copy">The OSS CMake build includes the blobkv Hack declarations in systemlib, fixing a link failure when building HHVM from source. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/7e547677d861e23a6637c367e43e34be9fc1f2ed" target="_blank" rel="noopener noreferrer">7e547677d8</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/11/">Sun, Oct 11</a></div>
+  <div class="entry-copy"><code>class&lt;T&gt;</code> hints no longer require a file-level opt-in for <code>class_type</code>. Existing opt-ins are still accepted. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/7788d565baa90648c8727ec0c8fc1e6644ab67bd" target="_blank" rel="noopener noreferrer">7788d565ba</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>2 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/05/">Mon, Oct 5</a></div>
+  <div class="entry-copy">HHVM enforces package deployment check policy at runtime. Checking a declared package that disallows deployment checks now throws <code>InvalidOperationException</code>, including when the check reaches <code>HH\package_exists()</code> through a dynamic call. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/ac5ec909b73aaf42e3ec67cb7780b8077911d6bf" target="_blank" rel="noopener noreferrer">ac5ec909b7</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/07/">Wed, Oct 7</a></div>
+  <div class="entry-copy">HHVM has removed the unused <code>Repo.Local.Mode</code> and <code>Repo.Central.Mode</code> settings. Remove them from configurations and command lines. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/632992307fe4dc556c7d2f4d321df4d4934e6370" target="_blank" rel="noopener noreferrer">632992307f</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Future Changes</h2><span>1 change</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/05/">Mon, Oct 5</a></div>
+  <div class="entry-copy">Experimental shape literals can spread other shapes with <code>...$shape</code> under <code>shape_splat_expression</code>. Operands are evaluated in source order and the rightmost value wins for an overlapping field. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/90f03f1da712de84f7a1b476232555349763f7f7" target="_blank" rel="noopener noreferrer">90f03f1da7</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a1db27437688fa98802a351ea0e951eebed5afc2" target="_blank" rel="noopener noreferrer">a1db274376</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b427f36c6e7c4f20b30b4c5a19c8849417e292a7" target="_blank" rel="noopener noreferrer">b427f36c6e</a></div>
+</li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

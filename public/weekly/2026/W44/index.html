@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4 noteworthy changes, organized by the source changelog sections.">
+  <title>Week 44: Oct 26–Nov 1, 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/">Daily digests</a></li><li><a href="/weekly/" aria-current="page">Weekly digests</a></li><li><a href="/monthly/">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Weekly digest</p>
+  <h1 class="post-title">Week 44: Oct 26–Nov 1, 2026</h1>
+  <p class="post-meta">4 noteworthy changes, organized by the source changelog sections.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/10/26/">Day</a><a href="/weekly/2026/W44/" aria-current="page">Week</a><a href="/monthly/2026/10/">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W43/"><span aria-hidden="true">←</span><span>Previous week</span></a><a class="period-button next" rel="next" href="/weekly/2026/W45/"><span aria-hidden="true">→</span><span>Next week</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Future Changes</h2><span>1 change</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/26/">Mon, Oct 26</a></div>
+  <div class="entry-copy">HHVM supports the experimental trailing named variadic parameter. It accepts otherwise unmatched named arguments, evaluates their expressions, and discards their values. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9212b0eb7869966ba8de51ca758c7d1751d8a62b" target="_blank" rel="noopener noreferrer">9212b0eb78</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/344b3c29bd470273af60f1d48f1809a42e993ee7" target="_blank" rel="noopener noreferrer">344b3c29bd</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Highlights</h2><span>2 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/27/">Tue, Oct 27</a></div>
+  <div class="entry-copy">Fixed memory leaks in reflection. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2c4ca8dbaae6a37609a7d7db6941174fc4008683" target="_blank" rel="noopener noreferrer">2c4ca8dbaa</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/30/">Fri, Oct 30</a></div>
+  <div class="entry-copy">Reflection type text and symbol signatures preserve shape splat operands and open tails. This retains fields and references that were previously omitted from the displayed signatures. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/6bee961e61c4b2482316be54332788fc3eb9ecca" target="_blank" rel="noopener noreferrer">6bee961e61</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/63714129bd102aa7e3a7f6932a967ff11854c244" target="_blank" rel="noopener noreferrer">63714129bd</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>1 change</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/27/">Tue, Oct 27</a></div>
+  <div class="entry-copy">Hack saved states must include both their <code>.err</code> and <code>.warn</code> files. Regenerate older or incomplete states that lack those files. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/5a4f85beae92eb4560b8794f4325db38ce1f14dd" target="_blank" rel="noopener noreferrer">5a4f85beae</a></div>
+</li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="9 noteworthy changes, organized by the source changelog sections.">
+  <meta name="description" content="11 noteworthy changes, organized by the source changelog sections.">
   <title>Week 40: Sep 28–Oct 4, 2026 | HHVM Change Digest</title>
   <link rel="stylesheet" href="/static/css/main.css">
   <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
@@ -30,11 +30,11 @@
   <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
   <p class="post-authorName">Weekly digest</p>
   <h1 class="post-title">Week 40: Sep 28–Oct 4, 2026</h1>
-  <p class="post-meta">9 noteworthy changes, organized by the source changelog sections.</p>
+  <p class="post-meta">11 noteworthy changes, organized by the source changelog sections.</p>
   
   <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/09/28/">Day</a><a href="/weekly/2026/W40/" aria-current="page">Week</a><a href="/monthly/2026/09/">Month</a></nav>
-  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W39/"><span aria-hidden="true">←</span><span>Previous week</span></a><span class="period-button next disabled" aria-disabled="true"><span aria-hidden="true">→</span><span>Next week</span></span></nav>
-</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>6 changes</span></header><ul><li class="change-entry">
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W39/"><span aria-hidden="true">←</span><span>Previous week</span></a><a class="period-button next" rel="next" href="/weekly/2026/W41/"><span aria-hidden="true">→</span><span>Next week</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>7 changes</span></header><ul><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/09/28/">Mon, Sep 28</a></div>
   <div class="entry-copy">Typed open shapes are now enabled by default through <code>typed_open_shapes=true</code>. Normalizing <code>supportdyn</code> over open shape tails also correctly distributes union tails. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b60a3f7001b6a31da44bdfafa0a30a8a8e8b41b7" target="_blank" rel="noopener noreferrer">b60a3f7001</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/5ba371e121156c0ea0df1f637a2f5348baae6e1c" target="_blank" rel="noopener noreferrer">5ba371e121</a></div>
 </li><li class="change-entry">
@@ -52,6 +52,9 @@
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/09/29/">Tue, Sep 29</a></div>
   <div class="entry-copy">The Ubuntu build script pins Rust to <code>nightly-2026-08-24</code>, and the Debian rules resolve the compiler through <code>rustup</code>, keeping the Hack build on a toolchain that supports its box patterns. Source dependency builds also set the CMake policy minimum to 3.5 for compatibility with CMake 4. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2530b1b13e8ae91b70806c3c38bab79aea413b6a" target="_blank" rel="noopener noreferrer">2530b1b13e</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/6da7c58a9654c7d97c86adc1f9f74ff49b3f3a89" target="_blank" rel="noopener noreferrer">6da7c58a96</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/01/">Thu, Oct 1</a></div>
+  <div class="entry-copy">The typechecker supports <code>&lt;&lt;__DisjointShapeSplat&gt;&gt;</code> on aliases and newtypes that use experimental type-level shape splats. It reports overlapping operands when it cannot prove that their keys are disjoint. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0f2253d408e2b60f1caf272979d439267e1093ba" target="_blank" rel="noopener noreferrer">0f2253d408</a></div>
 </li></ul></section><section class="subject-group"><header><h2>Future Changes</h2><span>3 changes</span></header><ul><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/09/28/">Mon, Sep 28</a></div>
   <div class="entry-copy">Class-pointer bound widening gains separate source-level settings for which class-pointer types are widened, independently of the string-like constraint levels that trigger widening. These settings remain zero by default. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/1307864bdedf111bc0c9adfb0c291188a323af65" target="_blank" rel="noopener noreferrer">1307864bde</a></div>
@@ -61,6 +64,9 @@
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/09/28/">Mon, Sep 28</a></div>
   <div class="entry-copy">Experimental shape splats that introduce non-denotable union field types are rejected in aliases, newtypes, parameter hints, and return hints unless <code>union_intersection_type_hints</code> is enabled. Redundant singleton <code>shape(...T)</code> hints receive a diagnostic and quickfix, with a specialized rewrite for <code>shape(...dynamic)</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9407783fdd7388b4c458c72f8462214cf8efdba1" target="_blank" rel="noopener noreferrer">9407783fdd</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/c8419798fb82cba1803db29f9588c8a0cff7680c" target="_blank" rel="noopener noreferrer">c8419798fb</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/c549af8941e8009a610329c63d5b1b36ffbb3039" target="_blank" rel="noopener noreferrer">c549af8941</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>1 change</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/10/02/">Fri, Oct 2</a></div>
+  <div class="entry-copy">Package boundary violations in <code>as</code> expressions always produce errors. The <code>package_allow_as_expression_violations</code> override has been removed. This change leaves <code>is</code> and <code>?as</code> behavior unchanged. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/36dee66d90a57504084fabbb64e70754a5a044ea" target="_blank" rel="noopener noreferrer">36dee66d90</a></div>
 </li></ul></section></div></div></article></div></div></main>
     </div>
     <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>

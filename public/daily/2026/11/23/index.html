@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4 noteworthy changes recorded on this day.">
+  <title>Monday, November 23, 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/" aria-current="page">Daily digests</a></li><li><a href="/weekly/">Weekly digests</a></li><li><a href="/monthly/">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Daily digest</p>
+  <h1 class="post-title">Monday, November 23, 2026</h1>
+  <p class="post-meta">4 noteworthy changes recorded on this day.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/11/23/" aria-current="page">Day</a><a href="/weekly/2026/W48/">Week</a><a href="/monthly/2026/11/">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/daily/2026/11/20/"><span aria-hidden="true">←</span><span>Previous day</span></a><a class="period-button next" rel="next" href="/daily/2026/11/24/"><span aria-hidden="true">→</span><span>Next day</span></a></nav>
+</header><div class="post-content digest-card"><div class="daily-sections"><section class="daily-section"><h2>Highlights</h2><ul><li class="change-entry"><div class="entry-copy">Hack now always records literal class-constant and enum-member values for shape-key validation. The corresponding <code>include_const_shape_key_values</code> and <code>include_enum_member_values</code> rollout flags are gone. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/7cd9d39089398b9dcb0b1bfbe84cdcda0155aebb" target="_blank" rel="noopener noreferrer">7cd9d39089</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/4f3c71a521c9ffe75055caccfdcea8ba2847a5f1" target="_blank" rel="noopener noreferrer">4f3c71a521</a></div></li><li class="change-entry"><div class="entry-copy">Hack replaces Rust box patterns with dereference patterns ahead of building with Rust versions that removed <code>box_patterns</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/e2d13eb9aeabb1b86bd68822ac895659ed9f0400" target="_blank" rel="noopener noreferrer">e2d13eb9ae</a></div></li></ul></section><section class="daily-section"><h2>Breaking Changes</h2><ul><li class="change-entry"><div class="entry-copy">The typechecker no longer refines repeated reads of an XHP attribute after a null check or type test. Read the attribute once into a local variable, then refine and use that variable. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/1ef13a5b5671403fd986ee6b374c5d97e574cfa2" target="_blank" rel="noopener noreferrer">1ef13a5b56</a></div></li><li class="change-entry"><div class="entry-copy">The typechecker always checks for duplicate enum values and duplicate shape keys it can resolve at compile time. The <code>check_duplicate_enum_values</code> and <code>check_duplicate_runtime_shape_keys</code> rollout flags are gone. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a02a1d1ed9850cba10720f677cf19093b129ab5b" target="_blank" rel="noopener noreferrer">a02a1d1ed9</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/97df083e9eedb49a5b88dd08f2a369abb56c2301" target="_blank" rel="noopener noreferrer">97df083e9e</a></div></li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

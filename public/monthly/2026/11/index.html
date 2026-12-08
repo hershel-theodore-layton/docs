@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="15 noteworthy changes, organized by the source changelog sections.">
+  <title>November 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/">Daily digests</a></li><li><a href="/weekly/">Weekly digests</a></li><li><a href="/monthly/" aria-current="page">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Monthly digest</p>
+  <h1 class="post-title">November 2026</h1>
+  <p class="post-meta">15 noteworthy changes, organized by the source changelog sections.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/11/01/">Day</a><a href="/weekly/2026/W44/">Week</a><a href="/monthly/2026/11/" aria-current="page">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/monthly/2026/10/"><span aria-hidden="true">←</span><span>Previous month</span></a><a class="period-button next" rel="next" href="/monthly/2026/12/"><span aria-hidden="true">→</span><span>Next month</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>10 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W45/">W45</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/05/">Nov 5</a></div>
+  <div class="entry-copy">A <code>concurrent</code> block with a single statement now emits warning 12048 and still compiles. Empty blocks, nested blocks, and statements without awaits still produce errors. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/def7e26c3e6c12a12324dafca54556a22d318052" target="_blank" rel="noopener noreferrer">def7e26c3e</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W45/">W45</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/05/">Nov 5</a></div>
+  <div class="entry-copy"><code>hphp/test/run</code> finds HHVM in the default out-of-source CMake build directory without a manually supplied <code>HHVM_BIN</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/e0a26f44eed3358b122fcbf3a22034a0794dda06" target="_blank" rel="noopener noreferrer">e0a26f44ee</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W46/">W46</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/09/">Nov 9</a></div>
+  <div class="entry-copy">Reflection preserves optional and variadic tuple elements and more of the original function type, including parameter modifiers and required capabilities. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d363dc7a23b8ff3cf35ed9c73a51d7d7f61b33f8" target="_blank" rel="noopener noreferrer">d363dc7a23</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W46/">W46</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/11/">Nov 11</a></div>
+  <div class="entry-copy">The HHVM compiler accepts <code>await</code> in named argument values. The typechecker rollout follows separately. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2879de5ffb238ac6501d41b7106cc40798deeb3b" target="_blank" rel="noopener noreferrer">2879de5ffb</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W47/">W47</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/18/">Nov 18</a></div>
+  <div class="entry-copy">The runtime resolves nested type constants through aliases to XHP classes and traits consistently in repo and sandbox modes. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/6c2b2cd4d70e87f3d8499ed44194eb1f1c6aeec6" target="_blank" rel="noopener noreferrer">6c2b2cd4d7</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W47/">W47</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/19/">Nov 19</a></div>
+  <div class="entry-copy">Profile-guided JIT recompilation preserves omitted named argument defaults when positional defaults are also pending, for both functions and constructors. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9b0a735951a092a610ef4c22a61f4831e1c9da90" target="_blank" rel="noopener noreferrer">9b0a735951</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W47/">W47</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/20/">Nov 20</a></div>
+  <div class="entry-copy">Removed the <code>typed_open_shapes</code> option after its earlier default-on rollout. Typed open shapes now behave the same regardless of that setting. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/4db8fcb397f887f023f17723225b7874eb359253" target="_blank" rel="noopener noreferrer">4db8fcb397</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W48/">W48</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/23/">Nov 23</a></div>
+  <div class="entry-copy">Hack now always records literal class-constant and enum-member values for shape-key validation. The corresponding <code>include_const_shape_key_values</code> and <code>include_enum_member_values</code> rollout flags are gone. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/7cd9d39089398b9dcb0b1bfbe84cdcda0155aebb" target="_blank" rel="noopener noreferrer">7cd9d39089</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/4f3c71a521c9ffe75055caccfdcea8ba2847a5f1" target="_blank" rel="noopener noreferrer">4f3c71a521</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W48/">W48</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/23/">Nov 23</a></div>
+  <div class="entry-copy">Hack replaces Rust box patterns with dereference patterns ahead of building with Rust versions that removed <code>box_patterns</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/e2d13eb9aeabb1b86bd68822ac895659ed9f0400" target="_blank" rel="noopener noreferrer">e2d13eb9ae</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W48/">W48</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/24/">Nov 24</a></div>
+  <div class="entry-copy">The ARM64 JIT checks only the type tag after loading a local or stack value. Unrelated bytes in the same machine word can no longer make it reject a valid value. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/e632d44700d32a0f449b661e48f65536476313d1" target="_blank" rel="noopener noreferrer">e632d44700</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>4 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W46/">W46</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/09/">Nov 9</a></div>
+  <div class="entry-copy">Hack always checks variance when code writes a private property or calls a private method through another instance. The <code>private_member_variance_check</code> opt-out has been removed. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/14c42cc5fa5a579c791d3882f76078e1d3f12005" target="_blank" rel="noopener noreferrer">14c42cc5fa</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W47/">W47</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/20/">Nov 20</a></div>
+  <div class="entry-copy">The typechecker rejects unsupported unions inside reified type arguments, including unions introduced by overlapping shape splats. Reified shape splats require operands whose keys are provably disjoint. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/1824f3179c51bf56aad53e23dae33fbea8a9bdff" target="_blank" rel="noopener noreferrer">1824f3179c</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W48/">W48</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/23/">Nov 23</a></div>
+  <div class="entry-copy">The typechecker no longer refines repeated reads of an XHP attribute after a null check or type test. Read the attribute once into a local variable, then refine and use that variable. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/1ef13a5b5671403fd986ee6b374c5d97e574cfa2" target="_blank" rel="noopener noreferrer">1ef13a5b56</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W48/">W48</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/23/">Nov 23</a></div>
+  <div class="entry-copy">The typechecker always checks for duplicate enum values and duplicate shape keys it can resolve at compile time. The <code>check_duplicate_enum_values</code> and <code>check_duplicate_runtime_shape_keys</code> rollout flags are gone. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a02a1d1ed9850cba10720f677cf19093b129ab5b" target="_blank" rel="noopener noreferrer">a02a1d1ed9</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/97df083e9eedb49a5b88dd08f2a369abb56c2301" target="_blank" rel="noopener noreferrer">97df083e9e</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Future Changes</h2><span>1 change</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/weekly/2026/W46/">W46</a><span aria-hidden="true"> · </span><a href="/daily/2026/11/11/">Nov 11</a></div>
+  <div class="entry-copy">The optional <code>Eval.ReflectionClassNonClassArgNoticeSampleRate</code> setting can report callers that construct <code>ReflectionClass</code> from a name or object. The sampling rate defaults to zero. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/138cd615d938d0e945f7d540e7ef2c452ec88a1f" target="_blank" rel="noopener noreferrer">138cd615d9</a></div>
+</li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="7 noteworthy changes, organized by the source changelog sections.">
+  <title>Week 51: Dec 14–Dec 20, 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/">Daily digests</a></li><li><a href="/weekly/" aria-current="page">Weekly digests</a></li><li><a href="/monthly/">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Weekly digest</p>
+  <h1 class="post-title">Week 51: Dec 14–Dec 20, 2026</h1>
+  <p class="post-meta">7 noteworthy changes, organized by the source changelog sections.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/12/14/">Day</a><a href="/weekly/2026/W51/" aria-current="page">Week</a><a href="/monthly/2026/12/">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W50/"><span aria-hidden="true">←</span><span>Previous week</span></a><span class="period-button next disabled" aria-disabled="true"><span aria-hidden="true">→</span><span>Next week</span></span></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>5 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
+  <div class="entry-copy">The Docker images, runtime and Debian packages use version <code>26.12.14</code>. The Ubuntu build script now installs Rust nightly with <code>rustfmt</code> and drops the <code>nightly-2026-08-24</code> pin. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/389df481e65a828a078ddc942dd0cd962b5244f3" target="_blank" rel="noopener noreferrer">389df481e6</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/73207e57cf0bba21de6f2f0d92b26c79553b9445" target="_blank" rel="noopener noreferrer">73207e57cf</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
+  <div class="entry-copy">With extended <code>await</code> syntax enabled, assignments to nested array elements with awaited keys now update the original array. Increments and decrements inside <code>concurrent</code> blocks also preserve the update. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/19fdec6710078091a6fe901f2e4168c5d943f19c" target="_blank" rel="noopener noreferrer">19fdec6710</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/552fe008f1d919a4685d9f0dee6f55be922df2f9" target="_blank" rel="noopener noreferrer">552fe008f1</a><pre><code class="language-hack">$scores[await team_id(await user_id())][await round_id()] = 42;
+// The score is stored in $scores.
+
+concurrent {
+  ++$wins[await team_id(await user_id())];
+  await log_win();
+}
+// The increment is visible in $wins.</code></pre></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
+  <div class="entry-copy">An <code>await</code> in an <code>if</code> condition no longer causes Hack to reject an unrelated <code>inout</code> call in the body. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a597ac3859d8dbbe6ad3040b3c060de1f206da7b" target="_blank" rel="noopener noreferrer">a597ac3859</a><pre><code class="language-hack">if (await ready()) {
+  $total = bump(inout $count) + 10;
+}</code></pre></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
+  <div class="entry-copy">Accessing a static property no longer runs instance property initializers in the interpreter or through <code>static::</code>. HHVM runs those initializers when it creates the first instance. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0d957fd560f4e34989d1711242d474b6ce146c70" target="_blank" rel="noopener noreferrer">0d957fd560</a><pre><code class="language-hack">class Settings {
+  public static int $limit = 10;
+  public int $timeout = MissingConfig::TIMEOUT;
+}
+
+echo Settings::$limit; // Prints 10.
+new Settings();        // Fails here if MissingConfig is undefined.</code></pre></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
+  <div class="entry-copy"><code>hhvm --dump-jumpstart &lt;profile&gt;</code> prints the header and preload unit list of a jumpstart profile from the same build as JSON. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/26cd45b5e03a2861d02049348d7274a17d9a61a6" target="_blank" rel="noopener noreferrer">26cd45b5e0</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>2 changes</span></header><ul><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
+  <div class="entry-copy">Hack now rejects <code>this</code> in shape fields and function return types within static properties that lack <code>&lt;&lt;__LSB&gt;&gt;</code>. In generic classes, even <code>&lt;&lt;__LSB&gt;&gt;</code> static properties cannot use <code>this</code> because all instantiations share the same storage. The three rollout flags have been removed. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2623befa7c79ab7a778421b77bc7bf32aacc0cde" target="_blank" rel="noopener noreferrer">2623befa7c</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/5a320dbacb6f2ace23dbe91e7f55ad5a69df30c3" target="_blank" rel="noopener noreferrer">5a320dbacb</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b2aabd339a8bbb9956f0a5744699c9f6d261945e" target="_blank" rel="noopener noreferrer">b2aabd339a</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
+  <div class="entry-copy">Hack removes the legacy <code>object</code> and <code>HH\object</code> aliases for <code>dynamic</code>. The new <code>reserve_object_type_name</code> parser option reserves <code>object</code> as a type name when enabled. It defaults to off. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/f6662222d97d8b5cad76af6256344a53347e4a4a" target="_blank" rel="noopener noreferrer">f6662222d9</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d63a54234e1bdecf88fbdf2a4d0ad8f2c365fad5" target="_blank" rel="noopener noreferrer">d63a54234e</a></div>
+</li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

@@ -165,6 +165,8 @@ h1, h2, h3, strong { font-family: "Lato", "Helvetica Neue", Arial, sans-serif; f
 .change-entry + .change-entry { border: 0; }
 .change-entry::before { display: none; }
 .entry-copy { line-height: 1.4; }
+.entry-copy pre { overflow-x: auto; margin: 12px 0; padding: 12px; background: #f5f5f5; }
+.entry-copy pre code { color: var(--dark); font-weight: 400; }
 .entry-copy a { color: var(--dark); border-bottom: 1px dotted var(--dark); font-weight: 400; }
 .entry-copy a:hover { color: #fff; }
 .entry-meta { display: flex; margin: 0 0 4px; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }

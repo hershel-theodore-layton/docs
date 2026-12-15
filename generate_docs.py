@@ -8,7 +8,7 @@ import html
 import re
 import shutil
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Sequence
@@ -32,6 +32,7 @@ class Entry:
     section: str
     markdown: str
     commits: frozenset[str]
+    example: str | None = None
 
 
 @dataclass(frozen=True)
@@ -83,7 +84,20 @@ def load_documents() -> list[DayDocument]:
         lines = path.read_text(encoding="utf-8").splitlines()
         if not lines or lines[0] != f"# {day.isoformat()}":
             raise ValueError(f"{relative}: expected '# {day.isoformat()}' as the first line")
-        for number, line in enumerate(lines[1:], 2):
+        source = enumerate(lines[1:], 2)
+        for number, line in source:
+            if line == "  ```HACK":
+                if not entries or entries[-1].section != section or entries[-1].example is not None:
+                    raise ValueError(f"{relative}:{number}: expected a change before the example")
+                code = []
+                for _, body in source:
+                    if body == "  ```":
+                        break
+                    code.append(body.removeprefix("  "))
+                else:
+                    raise ValueError(f"{relative}:{number}: unclosed HACK block")
+                entries[-1] = replace(entries[-1], example="\n".join(code))
+                continue
             if not line or line == "No relevant changes":
                 continue
             if line.startswith("## "):
@@ -297,6 +311,13 @@ def group_by_source_section(entries: Sequence[Entry]) -> list[tuple[str, list[En
     return grouped
 
 
+def entry_copy(entry: Entry) -> str:
+    text = inline_markdown(entry.markdown)
+    if entry.example is None:
+        return text
+    return text + f'<pre><code class="language-hack">{html.escape(entry.example)}</code></pre>'
+
+
 def entry_item(entry: Entry, source_kind: str) -> str:
     day_href = f"/daily/{entry.day:%Y/%m/%d}/"
     if source_kind == "week":
@@ -309,7 +330,7 @@ def entry_item(entry: Entry, source_kind: str) -> str:
         )
     return f'''<li class="change-entry">
   <div class="entry-meta">{source}</div>
-  <div class="entry-copy">{inline_markdown(entry.markdown)}</div>
+  <div class="entry-copy">{entry_copy(entry)}</div>
 </li>'''
 
 
@@ -341,7 +362,7 @@ def daily_entries(document: DayDocument, message: str) -> str:
     for section in by_section:
         parts.append(f'<section class="daily-section"><h2>{html.escape(section)}</h2><ul>')
         for entry in by_section[section]:
-            parts.append(f'<li class="change-entry"><div class="entry-copy">{inline_markdown(entry.markdown)}</div></li>')
+            parts.append(f'<li class="change-entry"><div class="entry-copy">{entry_copy(entry)}</div></li>')
         parts.append("</ul></section>")
     parts.append("</div>")
     return "".join(parts)

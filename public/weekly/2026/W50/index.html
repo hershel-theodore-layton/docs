@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="5 noteworthy changes, organized by the source changelog sections.">
+  <meta name="description" content="21 noteworthy changes, organized by the source changelog sections.">
   <title>Week 50: Dec 7–Dec 13, 2026 | HHVM Change Digest</title>
   <link rel="stylesheet" href="/static/css/main.css">
   <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
@@ -30,11 +30,11 @@
   <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
   <p class="post-authorName">Weekly digest</p>
   <h1 class="post-title">Week 50: Dec 7–Dec 13, 2026</h1>
-  <p class="post-meta">5 noteworthy changes, organized by the source changelog sections.</p>
+  <p class="post-meta">21 noteworthy changes, organized by the source changelog sections.</p>
   
   <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/12/07/">Day</a><a href="/weekly/2026/W50/" aria-current="page">Week</a><a href="/monthly/2026/12/">Month</a></nav>
-  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W49/"><span aria-hidden="true">←</span><span>Previous week</span></a><span class="period-button next disabled" aria-disabled="true"><span aria-hidden="true">→</span><span>Next week</span></span></nav>
-</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>3 changes</span></header><ul><li class="change-entry">
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W49/"><span aria-hidden="true">←</span><span>Previous week</span></a><a class="period-button next" rel="next" href="/weekly/2026/W51/"><span aria-hidden="true">→</span><span>Next week</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>14 changes</span></header><ul><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/07/">Mon, Dec 7</a></div>
   <div class="entry-copy">Hack now typechecks expressions such as <code>consume(value=await gen_value())</code>, completing the rollout of <code>await</code> in named arguments. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/f405dddac603de5c551a7bb1a637b23bad0b0ca3" target="_blank" rel="noopener noreferrer">f405dddac6</a></div>
 </li><li class="change-entry">
@@ -43,12 +43,60 @@
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/07/">Mon, Dec 7</a></div>
   <div class="entry-copy">The Docker images use the <code>26.12.07</code> tag. The runtime and Debian packages use the unpadded <code>26.12.7</code> version. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/8a4ed4c2bedd61f62ab1af6b44baee53cdd46a6a" target="_blank" rel="noopener noreferrer">8a4ed4c2be</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9d27876092a2e6fbb96f4d2d5c6a59e0346ba67e" target="_blank" rel="noopener noreferrer">9d27876092</a></div>
-</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>2 changes</span></header><ul><li class="change-entry">
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/07/">Mon, Dec 7</a></div>
+  <div class="entry-copy">Starting with <code>26.12.14</code>, each CLI server request starts with exit code zero. A successful request no longer inherits the exit code of a previous request on the same worker. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/12b13cc4649450232b1df0b80004f8fd6e6c4b4c" target="_blank" rel="noopener noreferrer">12b13cc464</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/07/">Mon, Dec 7</a></div>
+  <div class="entry-copy">HHVM fixes a crash when an exception trace retains named arguments from an intercepted async call. The fix ships in <code>26.12.14</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/562cd74c031ec9e22b291abc13dcf3862fbc1c2f" target="_blank" rel="noopener noreferrer">562cd74c03</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/08/">Tue, Dec 8</a></div>
+  <div class="entry-copy">Hack now reports a <code>Shapes::keyExists()</code> check that is always true or always false as a warning instead of an error. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/252f81e61b584c3124a9949d13edef147f8702b5" target="_blank" rel="noopener noreferrer">252f81e61b</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/08/">Tue, Dec 8</a></div>
+  <div class="entry-copy">HHVM correctly parses <code>data:</code> URLs with both a character set and a base64 marker, such as <code>data:text/plain;charset=utf-8;base64,SGk=</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/9beb88993869d07ba65c037826c6ce9d0f7b712d" target="_blank" rel="noopener noreferrer">9beb889938</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/09/">Wed, Dec 9</a></div>
+  <div class="entry-copy">Define a deployment for an implicit package family in <code>PACKAGES.toml</code> with <code>[implicit_deployments.&lt;family&gt;]</code>. Set <code>Eval.ActiveDeployment</code> to the family name. Leave <code>Eval.SelectImplicitPackage</code> empty to build the entire family or list the members to include. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/68dee94bd26b8303931937d62fbd71646c3816b2" target="_blank" rel="noopener noreferrer">68dee94bd2</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/09/">Wed, Dec 9</a></div>
+  <div class="entry-copy">The method parameter shapes returned by <code>HH\ExtDecl</code> expose <code>is_named</code>, so tools can distinguish named parameters from positional ones. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/f0aa9f7da9ca62fcdd043cc0a631ccf65ee41823" target="_blank" rel="noopener noreferrer">f0aa9f7da9</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/09/">Wed, Dec 9</a></div>
+  <div class="entry-copy">Hack no longer warns that an <code>XHPChild</code> cannot be a string or a number. For example, filtering children with <code>$child is string</code> is valid. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d817d0c1624b1db0a3d3583374ff0e5b9781c14f" target="_blank" rel="noopener noreferrer">d817d0c162</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/10/">Thu, Dec 10</a></div>
+  <div class="entry-copy"><code>hh check --max-errors 1</code> now shows an error even if a warning arrives first. Streaming JSONL output also respects the limit. The exit status still reflects all diagnostics. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/4f28459aa81ae242e33b0472573fb471ee7c76d2" target="_blank" rel="noopener noreferrer">4f28459aa8</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/4fd464f5f0d1ea4bb8ede20497465a0f5b7ebc2b" target="_blank" rel="noopener noreferrer">4fd464f5f0</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/10/">Thu, Dec 10</a></div>
+  <div class="entry-copy">Hack now explains that attributes take positional arguments when it encounters a named argument in an attribute. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/ac74af3f26b7f73e29854a2a2a9480b3cc47007a" target="_blank" rel="noopener noreferrer">ac74af3f26</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/11/">Fri, Dec 11</a></div>
+  <div class="entry-copy">Reading an APC entry with a positive <code>bump_ttl</code> now extends its lifetime even when <code>max_ttl</code> is zero (unlimited). <a href="https://github.com/hershel-theodore-layton/hhvm/commit/8391b65bee3255152485377d8ff97f6c8ef9e838" target="_blank" rel="noopener noreferrer">8391b65bee</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/11/">Fri, Dec 11</a></div>
+  <div class="entry-copy">In repo builds, an <code>include_paths</code> rule for <code>src/foo.php</code> no longer matches <code>src/foo.php.generated.php</code>. Directory rules still match by prefix. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2ebceda4e172df9eacb2bd31ce0300773abafe55" target="_blank" rel="noopener noreferrer">2ebceda4e1</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>7 changes</span></header><ul><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/07/">Mon, Dec 7</a></div>
   <div class="entry-copy">HHVM retires the opt-in <code>Eval.SynchronizeClassLoading</code> setting and uses the previous default class-loading behavior. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/89640f799b50a6906a3d9cd4fdadf59aa61ca312" target="_blank" rel="noopener noreferrer">89640f799b</a></div>
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/07/">Mon, Dec 7</a></div>
   <div class="entry-copy">Hack always rejects memoized functions whose return type uses an erased generic in a non-covariant position. The <code>ban_memoize_erased_generic_return</code> opt-out has been removed. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/ed974e8eba75ed52ea1e4967a03c439b7facd48d" target="_blank" rel="noopener noreferrer">ed974e8eba</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/07/">Mon, Dec 7</a></div>
+  <div class="entry-copy">In <code>26.12.14</code>, the typechecker catches a direct assignment such as <code>$x ??= await value()</code> inside a <code>concurrent</code> block. The compiler already rejected it. An ordinary assignment can still use <code>??</code> on the right. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/956c6b7b662bf939057fcb4e696852150558a3a8" target="_blank" rel="noopener noreferrer">956c6b7b66</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/08/">Tue, Dec 8</a></div>
+  <div class="entry-copy">HHVM removes <code>HH\classname_to_class_strict_isolation_backdoor</code>. Strict packages can load their own classes by name. For cross-package loads, put the framework code that performs the lookup under a configured loader path. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/576ffc8edbd1ee9f57a5692c217c4c7432b42f39" target="_blank" rel="noopener noreferrer">576ffc8edb</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/140d57c217f7e6a433657f78771e87544673b432" target="_blank" rel="noopener noreferrer">140d57c217</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/1e6aa3d969bc41c882a15059a9836ac3925bc4e1" target="_blank" rel="noopener noreferrer">1e6aa3d969</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/09/">Wed, Dec 9</a></div>
+  <div class="entry-copy">Hack rejects built-in enum members as shape keys because their bundled declarations can contain placeholder values. User-defined enum class members still work when Hack can determine their values. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0e89879bc73d46b2c0cd57e4f72fdf38764c10e4" target="_blank" rel="noopener noreferrer">0e89879bc7</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/50f003148abadeb4a4f3cd659f4fb0490088b50f" target="_blank" rel="noopener noreferrer">50f003148a</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/11/">Fri, Dec 11</a></div>
+  <div class="entry-copy">Hack rejects named parameters in attribute constructors, including inherited constructors. Declare positional parameters instead. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/4ec2c8d0f7468932f80607db12a4d32a457ec167" target="_blank" rel="noopener noreferrer">4ec2c8d0f7</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/11/">Fri, Dec 11</a></div>
+  <div class="entry-copy">Deployment validation now checks dependencies of packages listed only in <code>soft_packages</code>. Add their hard dependencies to the deployment’s <code>packages</code> list. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/c5b64f7fc5bf07b59a5398b9fa6364de143f160e" target="_blank" rel="noopener noreferrer">c5b64f7fc5</a></div>
 </li></ul></section></div></div></article></div></div></main>
     </div>
     <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>

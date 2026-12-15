@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4 noteworthy changes recorded on this day.">
+  <title>Wednesday, December 9, 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/" aria-current="page">Daily digests</a></li><li><a href="/weekly/">Weekly digests</a></li><li><a href="/monthly/">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Daily digest</p>
+  <h1 class="post-title">Wednesday, December 9, 2026</h1>
+  <p class="post-meta">4 noteworthy changes recorded on this day.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/12/09/" aria-current="page">Day</a><a href="/weekly/2026/W50/">Week</a><a href="/monthly/2026/12/">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/daily/2026/12/08/"><span aria-hidden="true">←</span><span>Previous day</span></a><a class="period-button next" rel="next" href="/daily/2026/12/10/"><span aria-hidden="true">→</span><span>Next day</span></a></nav>
+</header><div class="post-content digest-card"><div class="daily-sections"><section class="daily-section"><h2>Highlights</h2><ul><li class="change-entry"><div class="entry-copy">Define a deployment for an implicit package family in <code>PACKAGES.toml</code> with <code>[implicit_deployments.&lt;family&gt;]</code>. Set <code>Eval.ActiveDeployment</code> to the family name. Leave <code>Eval.SelectImplicitPackage</code> empty to build the entire family or list the members to include. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/68dee94bd26b8303931937d62fbd71646c3816b2" target="_blank" rel="noopener noreferrer">68dee94bd2</a></div></li><li class="change-entry"><div class="entry-copy">The method parameter shapes returned by <code>HH\ExtDecl</code> expose <code>is_named</code>, so tools can distinguish named parameters from positional ones. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/f0aa9f7da9ca62fcdd043cc0a631ccf65ee41823" target="_blank" rel="noopener noreferrer">f0aa9f7da9</a></div></li><li class="change-entry"><div class="entry-copy">Hack no longer warns that an <code>XHPChild</code> cannot be a string or a number. For example, filtering children with <code>$child is string</code> is valid. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d817d0c1624b1db0a3d3583374ff0e5b9781c14f" target="_blank" rel="noopener noreferrer">d817d0c162</a></div></li></ul></section><section class="daily-section"><h2>Breaking Changes</h2><ul><li class="change-entry"><div class="entry-copy">Hack rejects built-in enum members as shape keys because their bundled declarations can contain placeholder values. User-defined enum class members still work when Hack can determine their values. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0e89879bc73d46b2c0cd57e4f72fdf38764c10e4" target="_blank" rel="noopener noreferrer">0e89879bc7</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/50f003148abadeb4a4f3cd659f4fb0490088b50f" target="_blank" rel="noopener noreferrer">50f003148a</a></div></li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

@@ -99,13 +99,66 @@
   <div class="entry-copy">The Docker images, runtime and Debian packages use version <code>26.12.14</code>. The Ubuntu build script now installs Rust nightly with <code>rustfmt</code> and drops the <code>nightly-2026-08-24</code> pin. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/389df481e65a828a078ddc942dd0cd962b5244f3" target="_blank" rel="noopener noreferrer">389df481e6</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/73207e57cf0bba21de6f2f0d92b26c79553b9445" target="_blank" rel="noopener noreferrer">73207e57cf</a></div>
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/weekly/2026/W51/">W51</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/14/">Dec 14</a></div>
-  <div class="entry-copy">With extended <code>await</code> syntax enabled, assignments to nested array elements with awaited keys now update the original array. Increments and decrements inside <code>concurrent</code> blocks also preserve the update. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/19fdec6710078091a6fe901f2e4168c5d943f19c" target="_blank" rel="noopener noreferrer">19fdec6710</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/552fe008f1d919a4685d9f0dee6f55be922df2f9" target="_blank" rel="noopener noreferrer">552fe008f1</a></div>
+  <div class="entry-copy">With extended <code>await</code> syntax enabled, assignments to nested array elements with awaited keys now update the original array. Increments and decrements inside <code>concurrent</code> blocks also preserve the update. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/19fdec6710078091a6fe901f2e4168c5d943f19c" target="_blank" rel="noopener noreferrer">19fdec6710</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/552fe008f1d919a4685d9f0dee6f55be922df2f9" target="_blank" rel="noopener noreferrer">552fe008f1</a><pre><code class="language-hack">// Run with hhvm -vHack.Lang.AllowUnstableFeatures=1 example.hack
+&lt;&lt;file:__EnableUnstableFeatures(
+  &#x27;allow_extended_await_syntax&#x27;,
+  &#x27;allow_conditional_await_syntax&#x27;,
+)&gt;&gt;
+
+async function key(int $i): Awaitable&lt;int&gt; {
+  return $i;
+}
+
+&lt;&lt;__EntryPoint&gt;&gt;
+async function main(): Awaitable&lt;void&gt; {
+  $rows = vec[vec[0]];
+  $rows[await key(await key(0))][await key(0)] = 42;
+  var_dump($rows[0][0]); // 42 (previously 0)
+
+  $counts = vec[10];
+  concurrent {
+    ++$counts[await key(await key(0))];
+    await key(1);
+  }
+  var_dump($counts[0]); // 11 (previously 10)
+}</code></pre></div>
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/weekly/2026/W51/">W51</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/14/">Dec 14</a></div>
-  <div class="entry-copy">An <code>await</code> in an <code>if</code> condition no longer causes Hack to reject an unrelated <code>inout</code> call in the body. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a597ac3859d8dbbe6ad3040b3c060de1f206da7b" target="_blank" rel="noopener noreferrer">a597ac3859</a></div>
+  <div class="entry-copy">An <code>await</code> in an <code>if</code> condition no longer causes Hack to reject an unrelated <code>inout</code> call in the body. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a597ac3859d8dbbe6ad3040b3c060de1f206da7b" target="_blank" rel="noopener noreferrer">a597ac3859</a><pre><code class="language-hack">function bump(inout int $count): int {
+  ++$count;
+  return $count;
+}
+
+async function ready(): Awaitable&lt;bool&gt; {
+  return true;
+}
+
+&lt;&lt;__EntryPoint&gt;&gt;
+async function main(): Awaitable&lt;void&gt; {
+  $count = 0;
+  if (await ready()) {
+    // The await finished before this statement began.
+    $total = bump(inout $count) + 10;
+    var_dump($count, $total); // int(1), int(11)
+  }
+}</code></pre></div>
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/weekly/2026/W51/">W51</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/14/">Dec 14</a></div>
-  <div class="entry-copy">Accessing a static property no longer runs instance property initializers in the interpreter or through <code>static::</code>. HHVM runs those initializers when it creates the first instance. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0d957fd560f4e34989d1711242d474b6ce146c70" target="_blank" rel="noopener noreferrer">0d957fd560</a></div>
+  <div class="entry-copy">Accessing a static property no longer runs instance property initializers in the interpreter or through <code>static::</code>. HHVM runs those initializers when it creates the first instance. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0d957fd560f4e34989d1711242d474b6ce146c70" target="_blank" rel="noopener noreferrer">0d957fd560</a><pre><code class="language-hack">class Settings {
+  public static int $limit = 10;
+  // Deliberately missing to show when the initializer runs.
+  public int $timeout = MissingConfig::TIMEOUT;
+
+  public static function limit(): int {
+    return static::$limit;
+  }
+}
+
+&lt;&lt;__EntryPoint&gt;&gt;
+function main(): void {
+  var_dump(Settings::limit()); // int(10)
+  new Settings(); // Only now does HHVM report the missing class.
+}</code></pre></div>
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/weekly/2026/W51/">W51</a><span aria-hidden="true"> · </span><a href="/daily/2026/12/14/">Dec 14</a></div>
   <div class="entry-copy"><code>hhvm --dump-jumpstart &lt;profile&gt;</code> prints the header and preload unit list of a jumpstart profile from the same build as JSON. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/26cd45b5e03a2861d02049348d7274a17d9a61a6" target="_blank" rel="noopener noreferrer">26cd45b5e0</a></div>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="3 noteworthy changes recorded on this day.">
+  <title>Friday, December 18, 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/" aria-current="page">Daily digests</a></li><li><a href="/weekly/">Weekly digests</a></li><li><a href="/monthly/">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Daily digest</p>
+  <h1 class="post-title">Friday, December 18, 2026</h1>
+  <p class="post-meta">3 noteworthy changes recorded on this day.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/12/18/" aria-current="page">Day</a><a href="/weekly/2026/W51/">Week</a><a href="/monthly/2026/12/">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/daily/2026/12/17/"><span aria-hidden="true">←</span><span>Previous day</span></a><a class="period-button next" rel="next" href="/daily/2026/12/20/"><span aria-hidden="true">→</span><span>Next day</span></a></nav>
+</header><div class="post-content digest-card"><div class="daily-sections"><section class="daily-section"><h2>Highlights</h2><ul><li class="change-entry"><div class="entry-copy">To serve HTTPS only, configure a TLS listener and set <code>Server.EnablePlainText=false</code>. Keep <code>Server.Port</code> nonzero because zero disables the entire page server. The setting leaves admin and satellite listeners unchanged. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0c4b2b0423fdde7455198e60c31658c444c1c02f" target="_blank" rel="noopener noreferrer">0c4b2b0423</a></div></li></ul></section><section class="daily-section"><h2>Breaking Changes</h2><ul><li class="change-entry"><div class="entry-copy">Hack now reserves <code>object</code> as a type name unconditionally. This includes XHP classes. Both <code>html-stream-namespaced</code> and <code>html-stream-non-namespaced</code> fail typechecking on 26.12.21 because they declare <code>xhp class object</code> for the HTML <code>&lt;object&gt;</code> element. Projects that depend on those declarations can stay on 26.12.14 until the libraries migrate. Rename any type you declared with that name and remove <code>reserve_object_type_name</code> from <code>.hhconfig</code>. Using <code>object</code> as a type hint still requires the unstable <code>object_type</code> feature. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/88a9baa8b7050f97cc730755b7b5b3c4984b9f15" target="_blank" rel="noopener noreferrer">88a9baa8b7</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/ddbc02f692d2bc0b2af2c3a715f6328e49e9d1a6" target="_blank" rel="noopener noreferrer">ddbc02f692</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b5a3acf8bd7374bfa04af6515e788c98a980955f" target="_blank" rel="noopener noreferrer">b5a3acf8bd</a></div></li><li class="change-entry"><div class="entry-copy">With <code>package_allow_vacuous_checks=false</code>, Hack reports error 4540 when a package check is already guaranteed by <code>__RequirePackage</code>, an earlier check or an <code>invariant</code>. The default remains <code>true</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b77adf14fd81a7318f3f5f7a2549443795ac5440" target="_blank" rel="noopener noreferrer">b77adf14fd</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/21c29fc4d48e5e349c7c1c97928b0ee5ce1d300e" target="_blank" rel="noopener noreferrer">21c29fc4d4</a><pre><code class="language-hack">if (package Payments) {
+  if (package Payments) { // Redundant. The outer check already guarantees it.
+    charge();
+  }
+}</code></pre></div></li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="7 noteworthy changes, organized by the source changelog sections.">
+  <meta name="description" content="20 noteworthy changes, organized by the source changelog sections.">
   <title>Week 51: Dec 14–Dec 20, 2026 | HHVM Change Digest</title>
   <link rel="stylesheet" href="/static/css/main.css">
   <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
@@ -30,11 +30,11 @@
   <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
   <p class="post-authorName">Weekly digest</p>
   <h1 class="post-title">Week 51: Dec 14–Dec 20, 2026</h1>
-  <p class="post-meta">7 noteworthy changes, organized by the source changelog sections.</p>
+  <p class="post-meta">20 noteworthy changes, organized by the source changelog sections.</p>
   
   <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/12/14/">Day</a><a href="/weekly/2026/W51/" aria-current="page">Week</a><a href="/monthly/2026/12/">Month</a></nav>
-  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W50/"><span aria-hidden="true">←</span><span>Previous week</span></a><span class="period-button next disabled" aria-disabled="true"><span aria-hidden="true">→</span><span>Next week</span></span></nav>
-</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>5 changes</span></header><ul><li class="change-entry">
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W50/"><span aria-hidden="true">←</span><span>Previous week</span></a><a class="period-button next" rel="next" href="/weekly/2026/W52/"><span aria-hidden="true">→</span><span>Next week</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>13 changes</span></header><ul><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
   <div class="entry-copy">The Docker images, runtime and Debian packages use version <code>26.12.14</code>. The Ubuntu build script now installs Rust nightly with <code>rustfmt</code> and drops the <code>nightly-2026-08-24</code> pin. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/389df481e65a828a078ddc942dd0cd962b5244f3" target="_blank" rel="noopener noreferrer">389df481e6</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/73207e57cf0bba21de6f2f0d92b26c79553b9445" target="_blank" rel="noopener noreferrer">73207e57cf</a></div>
 </li><li class="change-entry">
@@ -64,12 +64,57 @@ new Settings();        // Fails here if MissingConfig is undefined.</code></pre>
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
   <div class="entry-copy"><code>hhvm --dump-jumpstart &lt;profile&gt;</code> prints the header and preload unit list of a jumpstart profile from the same build as JSON. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/26cd45b5e03a2861d02049348d7274a17d9a61a6" target="_blank" rel="noopener noreferrer">26cd45b5e0</a></div>
-</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>2 changes</span></header><ul><li class="change-entry">
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/15/">Tue, Dec 15</a></div>
+  <div class="entry-copy">Set <code>Autoload.DB.EndReadTransactions=true</code> to close each native Facts database read transaction as soon as the read finishes. This lets SQLite reclaim space in its write-ahead log while HHVM is running. The option defaults to off. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2e2295597673fab5150da667dd35b1042ce607b5" target="_blank" rel="noopener noreferrer">2e22955976</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/15/">Tue, Dec 15</a></div>
+  <div class="entry-copy">Checkpoint writes no longer count as application requests or cause profiling counters to reset early. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/3341e15b741bad625ad21be6b92eabc3459b71b0" target="_blank" rel="noopener noreferrer">3341e15b74</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/16/">Wed, Dec 16</a></div>
+  <div class="entry-copy">The JIT can now replay profiles from async functions that resume after an <code>await</code> and from profiled <code>catch</code> blocks. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/4201301adea6458a5ccac16e2271ff8b95056ae2" target="_blank" rel="noopener noreferrer">4201301ade</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/55af9a3080d4bbf2877f4ac323bbed4a0c346bb0" target="_blank" rel="noopener noreferrer">55af9a3080</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/17/">Thu, Dec 17</a></div>
+  <div class="entry-copy"><code>HH\get_all_implicit_deployments()</code> returns a dictionary keyed by deployment name. Each entry lists the deployment’s <code>packages</code> and <code>soft_packages</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a465488d658cc9b74384ebf461a43277a7ea5676" target="_blank" rel="noopener noreferrer">a465488d65</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/17/">Thu, Dec 17</a></div>
+  <div class="entry-copy">Set <code>Autoload.DB.RollbackFailedUpdates=true</code> to roll back failed Facts database writes. If another process writes first, HHVM queries Watchman again from the database’s saved clock on the next update. This keeps later writes from getting stuck behind the failed one. The option defaults to off. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d7bf0459505d6ec6526bbd0ee9913565d6bc6d57" target="_blank" rel="noopener noreferrer">d7bf045950</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2dd6fb3cf2326b698b7f961ff32502723ee3eaf8" target="_blank" rel="noopener noreferrer">2dd6fb3cf2</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/17/">Thu, Dec 17</a></div>
+  <div class="entry-copy">HackC no longer aborts while compiling a constant expression that divides the smallest signed 64-bit integer by <code>-1</code>. The result is a floating-point value, just as it is at runtime. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2303d0212523a1f09b18d4c8a708159fd0bda6fc" target="_blank" rel="noopener noreferrer">2303d02125</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/18/">Fri, Dec 18</a></div>
+  <div class="entry-copy">To serve HTTPS only, configure a TLS listener and set <code>Server.EnablePlainText=false</code>. Keep <code>Server.Port</code> nonzero because zero disables the entire page server. The setting leaves admin and satellite listeners unchanged. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/0c4b2b0423fdde7455198e60c31658c444c1c02f" target="_blank" rel="noopener noreferrer">0c4b2b0423</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/20/">Sun, Dec 20</a></div>
+  <div class="entry-copy">When Folly provides the <code>FOLLY_UNINITIALIZED</code> annotation and the compiler zero-initializes local variables, <code>json_decode()</code> skips clearing unused space on its fast parser’s stack. The Folly revision in the 26.12.21 images lacks that annotation, so the images retain the previous behavior. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/8c78305feef21b9b0927fbc422ef28d041628dd7" target="_blank" rel="noopener noreferrer">8c78305fee</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/f478fd9a65140360f89421a5102856b2a649af34" target="_blank" rel="noopener noreferrer">f478fd9a65</a></div>
+</li></ul></section><section class="subject-group"><header><h2>Breaking Changes</h2><span>7 changes</span></header><ul><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
   <div class="entry-copy">Hack now rejects <code>this</code> in shape fields and function return types within static properties that lack <code>&lt;&lt;__LSB&gt;&gt;</code>. In generic classes, even <code>&lt;&lt;__LSB&gt;&gt;</code> static properties cannot use <code>this</code> because all instantiations share the same storage. The three rollout flags have been removed. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2623befa7c79ab7a778421b77bc7bf32aacc0cde" target="_blank" rel="noopener noreferrer">2623befa7c</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/5a320dbacb6f2ace23dbe91e7f55ad5a69df30c3" target="_blank" rel="noopener noreferrer">5a320dbacb</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b2aabd339a8bbb9956f0a5744699c9f6d261945e" target="_blank" rel="noopener noreferrer">b2aabd339a</a></div>
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/14/">Mon, Dec 14</a></div>
   <div class="entry-copy">Hack removes the legacy <code>object</code> and <code>HH\object</code> aliases for <code>dynamic</code>. The new <code>reserve_object_type_name</code> parser option reserves <code>object</code> as a type name when enabled. It defaults to off. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/f6662222d97d8b5cad76af6256344a53347e4a4a" target="_blank" rel="noopener noreferrer">f6662222d9</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d63a54234e1bdecf88fbdf2a4d0ad8f2c365fad5" target="_blank" rel="noopener noreferrer">d63a54234e</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/15/">Tue, Dec 15</a></div>
+  <div class="entry-copy">Remove <code>Eval.RoarPidMapsViaFD</code> from your configuration. HHVM now uses file descriptors for JIT PID maps whenever the linked ROAR runtime supports them. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/3916b91b2b76fa8b5ffbb7ab5a3ec1ba57d66827" target="_blank" rel="noopener noreferrer">3916b91b2b</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/16/">Wed, Dec 16</a></div>
+  <div class="entry-copy">HHVM removes the static <code>export()</code> methods on individual reflection classes. Pass a reflector to <code>Reflection::export()</code> instead. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/ba720ae954270859f0bb49d0ccbff517e271b118" target="_blank" rel="noopener noreferrer">ba720ae954</a><pre><code class="language-hack">Reflection::export(new ReflectionClass(User::class));</code></pre></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/17/">Thu, Dec 17</a></div>
+  <div class="entry-copy">The <code>ReflectionClass</code> constructor now requires a class pointer at runtime. Use <code>::class</code> for a known class, <code>loadFromClassname()</code> for a class name and <code>ReflectionObject</code> for an instance. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/bdbc63b5df3701558c3f6c0ef51c269b625b11c8" target="_blank" rel="noopener noreferrer">bdbc63b5df</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/96880159faf29bc4546a950f005ca9ff976b3729" target="_blank" rel="noopener noreferrer">96880159fa</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/a7776ba93501e678a2a987333790cef72ec34527" target="_blank" rel="noopener noreferrer">a7776ba935</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/c2c0c7bb1dac62ada817a5e21a32b7052cc9c569" target="_blank" rel="noopener noreferrer">c2c0c7bb1d</a><pre><code class="language-hack">new ReflectionClass(User::class);
+ReflectionClass::loadFromClassname($class_name);
+new ReflectionObject($user);</code></pre></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/18/">Fri, Dec 18</a></div>
+  <div class="entry-copy">Hack now reserves <code>object</code> as a type name unconditionally. This includes XHP classes. Both <code>html-stream-namespaced</code> and <code>html-stream-non-namespaced</code> fail typechecking on 26.12.21 because they declare <code>xhp class object</code> for the HTML <code>&lt;object&gt;</code> element. Projects that depend on those declarations can stay on 26.12.14 until the libraries migrate. Rename any type you declared with that name and remove <code>reserve_object_type_name</code> from <code>.hhconfig</code>. Using <code>object</code> as a type hint still requires the unstable <code>object_type</code> feature. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/88a9baa8b7050f97cc730755b7b5b3c4984b9f15" target="_blank" rel="noopener noreferrer">88a9baa8b7</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/ddbc02f692d2bc0b2af2c3a715f6328e49e9d1a6" target="_blank" rel="noopener noreferrer">ddbc02f692</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b5a3acf8bd7374bfa04af6515e788c98a980955f" target="_blank" rel="noopener noreferrer">b5a3acf8bd</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/18/">Fri, Dec 18</a></div>
+  <div class="entry-copy">With <code>package_allow_vacuous_checks=false</code>, Hack reports error 4540 when a package check is already guaranteed by <code>__RequirePackage</code>, an earlier check or an <code>invariant</code>. The default remains <code>true</code>. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b77adf14fd81a7318f3f5f7a2549443795ac5440" target="_blank" rel="noopener noreferrer">b77adf14fd</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/21c29fc4d48e5e349c7c1c97928b0ee5ce1d300e" target="_blank" rel="noopener noreferrer">21c29fc4d4</a><pre><code class="language-hack">if (package Payments) {
+  if (package Payments) { // Redundant. The outer check already guarantees it.
+    charge();
+  }
+}</code></pre></div>
 </li></ul></section></div></div></article></div></div></main>
     </div>
     <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2 noteworthy changes, organized by the source changelog sections.">
+  <meta name="description" content="10 noteworthy changes, organized by the source changelog sections.">
   <title>Week 52: Dec 21–Dec 27, 2026 | HHVM Change Digest</title>
   <link rel="stylesheet" href="/static/css/main.css">
   <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
@@ -30,16 +30,45 @@
   <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
   <p class="post-authorName">Weekly digest</p>
   <h1 class="post-title">Week 52: Dec 21–Dec 27, 2026</h1>
-  <p class="post-meta">2 noteworthy changes, organized by the source changelog sections.</p>
+  <p class="post-meta">10 noteworthy changes, organized by the source changelog sections.</p>
   
   <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/12/21/">Day</a><a href="/weekly/2026/W52/" aria-current="page">Week</a><a href="/monthly/2026/12/">Month</a></nav>
-  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W51/"><span aria-hidden="true">←</span><span>Previous week</span></a><span class="period-button next disabled" aria-disabled="true"><span aria-hidden="true">→</span><span>Next week</span></span></nav>
-</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>2 changes</span></header><ul><li class="change-entry">
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/weekly/2026/W51/"><span aria-hidden="true">←</span><span>Previous week</span></a><a class="period-button next" rel="next" href="/weekly/2026/W53/"><span aria-hidden="true">→</span><span>Next week</span></a></nav>
+</header><div class="post-content"><div class="subject-groups"><section class="subject-group"><header><h2>Highlights</h2><span>10 changes</span></header><ul><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/21/">Mon, Dec 21</a></div>
   <div class="entry-copy">HHVM <code>26.12.21</code> is available as <code>hhvm-basic</code> and <code>hhvm-full</code> on Docker Hub and GitHub Container Registry. Both images use Ubuntu 26.04 on Linux amd64. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/43dfb8e9e982e33c4e0882f408bf27a52e0bea56" target="_blank" rel="noopener noreferrer">43dfb8e9e9</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d805e07dca8320e59f6e07c5b7c4b522cf8f0cd1" target="_blank" rel="noopener noreferrer">d805e07dca</a></div>
 </li><li class="change-entry">
   <div class="entry-meta"><a href="/daily/2026/12/21/">Mon, Dec 21</a></div>
   <div class="entry-copy">Incremental builds now ask Cargo to check the Rust compiler library and regenerate the HHBC headers when their Rust inputs change. This fixes a build failure caused by stale class and function definitions after the removal of HackC IR. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/1932d281660a57da3ba4680ec5198d3b1d909ffb" target="_blank" rel="noopener noreferrer">1932d28166</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/d805e07dca8320e59f6e07c5b7c4b522cf8f0cd1" target="_blank" rel="noopener noreferrer">d805e07dca</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/21/">Mon, Dec 21</a></div>
+  <div class="entry-copy">With the unstable <code>object_type</code> feature enabled, Hack now supports <code>is object</code> and <code>as object</code>. Closures count as objects. Function pointers do not. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/63a78f58f889867c87523b4366bb21561bd8b7e3" target="_blank" rel="noopener noreferrer">63a78f58f8</a><pre><code class="language-hack">$closure = () ==&gt; 42;
+$closure is object; // true
+$closure as object; // returns the closure
+$pointer = answer&lt;&gt;; // A pointer to a named function
+$pointer is object;  // false
+$pointer as object;  // throws TypeAssertionException</code></pre></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/21/">Mon, Dec 21</a></div>
+  <div class="entry-copy">On OpenSSL 3, HHVM now reports end of file when a TLS peer closes the connection without sending <code>close_notify</code>. Previously, the read raised a warning and left the stream open from the reader’s perspective. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/8f4a4acfe3c081258111d5bf3897be3e1d1c5a73" target="_blank" rel="noopener noreferrer">8f4a4acfe3</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/21/">Mon, Dec 21</a></div>
+  <div class="entry-copy">The Hack monitor now respects <code>kill_watchman</code> if its Eden watcher fails to start. The monitor keeps running without starting Watchman. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/83480c0a9899df36bbff5673c7778d26c95a3e55" target="_blank" rel="noopener noreferrer">83480c0a98</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/21/">Mon, Dec 21</a></div>
+  <div class="entry-copy">HHVM no longer maintains the reverse data map by default. For memory profiling runs that attribute samples to VM objects, set <code>Eval.EnableReverseDataMap=true</code> at startup. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/1d9987621b8bb5d40a5575d7a73e0bf4cbef5acc" target="_blank" rel="noopener noreferrer">1d9987621b</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/22/">Tue, Dec 22</a></div>
+  <div class="entry-copy">Use <code>Jit.ContProfCheckpointMaxBytes</code> to limit the size of each JIT profile checkpoint. The default is 256 MiB. Readers can load checkpoints up to 512 MiB even when the local write limit is lower. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/68bf825933260784c973233c987a0085b73c8660" target="_blank" rel="noopener noreferrer">68bf825933</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/bb8f648015172d7ecbf62d120156bb73202bd31b" target="_blank" rel="noopener noreferrer">bb8f648015</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/23/">Wed, Dec 23</a></div>
+  <div class="entry-copy">The JIT reserves space for warmup data before choosing which function profiles to save. When space runs low, it favors functions optimized early that did more work per byte of profile data. If no profile fits, HHVM keeps the previous checkpoint. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2f24022a3f116fb40187be79c3069fe45dcae5f1" target="_blank" rel="noopener noreferrer">2f24022a3f</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/10e51ee3004cee425b98253dab7d14c37c09cbc4" target="_blank" rel="noopener noreferrer">10e51ee300</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b9cb132c335dcf4f2e76efe980aa32a6ed391c20" target="_blank" rel="noopener noreferrer">b9cb132c33</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2fe6d9212d12da60ca3811a8a65b56df48b75ad1" target="_blank" rel="noopener noreferrer">2fe6d9212d</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/23/">Wed, Dec 23</a></div>
+  <div class="entry-copy">HHVM can now restore more than 32 MiB of extension data from a checkpoint. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b058bbafcf9295a3fabf3f576d29fd2f4273971e" target="_blank" rel="noopener noreferrer">b058bbafcf</a></div>
+</li><li class="change-entry">
+  <div class="entry-meta"><a href="/daily/2026/12/23/">Wed, Dec 23</a></div>
+  <div class="entry-copy">On ARM64 with <code>Eval.EnableReusableTC</code> enabled, the JIT keeps calls and jumps patchable so it can redirect them before reusing the target code. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/bfb2c5ff567bc0f8ec0c8545aee34cf91e4a2a8c" target="_blank" rel="noopener noreferrer">bfb2c5ff56</a></div>
 </li></ul></section></div></div></article></div></div></main>
     </div>
     <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>

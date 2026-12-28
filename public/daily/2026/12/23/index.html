@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="3 noteworthy changes recorded on this day.">
+  <title>Wednesday, December 23, 2026 | HHVM Change Digest</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body class="docsNavVisible">
+  <div class="fixedHeaderContainer">
+    <div class="headerWrapper wrapper">
+      <header>
+        <a class="brand" href="/" aria-label="HHVM Change Digest home"><h2>HOME</h2></a>
+      </header>
+    </div>
+  </div>
+  <div class="navPusher">
+    <div class="docMainWrapper wrapper">
+      <aside class="docsNavContainer">
+        <nav class="toc" aria-label="Change digest navigation">
+          <div class="navBreadcrumb"><strong>Change Digests</strong></div>
+          <div class="navGroups">
+            <section class="navGroup navGroupActive"><h3>Change Digests</h3><ul><li><a href="/daily/" aria-current="page">Daily digests</a></li><li><a href="/weekly/">Weekly digests</a></li><li><a href="/monthly/">Monthly digests</a></li></ul></section>
+          </div>
+        </nav>
+      </aside>
+      <main class="mainContainer blogContainer postContainer"><div class="mainWrapper"><div class="page-wrapper posts"><article class="post digest-post"><header class="post-header hero">
+  <div class="authorPhoto"><img src="/static/logo.svg" alt=""></div>
+  <p class="post-authorName">Daily digest</p>
+  <h1 class="post-title">Wednesday, December 23, 2026</h1>
+  <p class="post-meta">3 noteworthy changes recorded on this day.</p>
+  
+  <nav class="period-switcher" aria-label="View this date by period"><a href="/daily/2026/12/23/" aria-current="page">Day</a><a href="/weekly/2026/W52/">Week</a><a href="/monthly/2026/12/">Month</a></nav>
+  <nav class="period-pagination" aria-label="Period navigation"><a class="period-button prev" rel="prev" href="/daily/2026/12/22/"><span aria-hidden="true">←</span><span>Previous day</span></a><a class="period-button next" rel="next" href="/daily/2026/12/28/"><span aria-hidden="true">→</span><span>Next day</span></a></nav>
+</header><div class="post-content digest-card"><div class="daily-sections"><section class="daily-section"><h2>Highlights</h2><ul><li class="change-entry"><div class="entry-copy">The JIT reserves space for warmup data before choosing which function profiles to save. When space runs low, it favors functions optimized early that did more work per byte of profile data. If no profile fits, HHVM keeps the previous checkpoint. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2f24022a3f116fb40187be79c3069fe45dcae5f1" target="_blank" rel="noopener noreferrer">2f24022a3f</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/10e51ee3004cee425b98253dab7d14c37c09cbc4" target="_blank" rel="noopener noreferrer">10e51ee300</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b9cb132c335dcf4f2e76efe980aa32a6ed391c20" target="_blank" rel="noopener noreferrer">b9cb132c33</a> <a href="https://github.com/hershel-theodore-layton/hhvm/commit/2fe6d9212d12da60ca3811a8a65b56df48b75ad1" target="_blank" rel="noopener noreferrer">2fe6d9212d</a></div></li><li class="change-entry"><div class="entry-copy">HHVM can now restore more than 32 MiB of extension data from a checkpoint. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/b058bbafcf9295a3fabf3f576d29fd2f4273971e" target="_blank" rel="noopener noreferrer">b058bbafcf</a></div></li><li class="change-entry"><div class="entry-copy">On ARM64 with <code>Eval.EnableReusableTC</code> enabled, the JIT keeps calls and jumps patchable so it can redirect them before reusing the target code. <a href="https://github.com/hershel-theodore-layton/hhvm/commit/bfb2c5ff567bc0f8ec0c8545aee34cf91e4a2a8c" target="_blank" rel="noopener noreferrer">bfb2c5ff56</a></div></li></ul></section></div></div></article></div></div></main>
+    </div>
+    <footer class="footerContainer"><div class="footerWrapper wrapper"><p>This community documentation is not affiliated with Meta.</p></div></footer>
+  </div>
+</body>
+</html>
